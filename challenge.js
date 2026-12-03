@@ -1,113 +1,65 @@
-
-
-
-const phoneNumber = 62895324600355;
-const phonenumbertToString = phoneNumber.toString();
-
-const showPhoneNumber =phonenumbertToString.slice(0, phonenumbertToString.length-3);
-console.log(`${showPhoneNumber}***`);
-
-
-
-
-
-const  phoneDarel = 6285213344815;
-const phoneDarelToString = phoneDarel.toString();
-
-
-const perlihatkan = phoneDarelToString.slice(0, phoneDarelToString.length-3);
-
-console.log(`${perlihatkan}***`);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-const nomorTerbaru = 62113344556677;
-const nomorTerbaruToString = nomorTerbaru.toString();
-const jadi = nomorTerbaruToString.slice(0, nomorTerbaruToString.length-3);
-
-console.log(`${jadi}***`);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-const nomorCustomer = 62134567891011;
-const nomorCustomerToString = nomorCustomer.toString();
-const hasilnya = nomorCustomerToString.slice(0, nomorCustomerToString.length-3);
-console.log(`${hasilnya}***`);
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-const nomorPapa = '628522222222';
-const nomorPapaToString = nomorPapa.toString();
-const hasilNomor = nomorPapaToString.slice(0, nomorPapaToString.length-3);
-console.log(`${hasilNomor}***`);
-
+/*
+Buat program untuk menghitung total belanja customer dengan ketentuan:
+1. Apabila total belanja >= 300.000 dan memiliki member -> Akan mendapatkan diskon sebesar 5%
+2. Apabila total belanja >= 300.000 dan tidak memiliki member -> Akann mendapatkan diskon sebesar 3%
+3. Apabila total belanja >= 300.000 (member/non-member) -> Tidak mendapatkan diskon
+
+
+example :
+
+const totalPrice = 210000
+const isMember = true
+
+Output:
+Total Belanja : 210.000
+Diskon : 5%
+potongan : 10.500
+Total bayar : 199.500
+
+*/
+
+const totalPrice = 300000;
+const isMember = true;
+const minPurchase = 300000;
+let discount = 0;
+let deduction = 0;
+let totalPayment = 0;
+
+if (totalPrice >= minPurchase && isMember === true) {
+    discount = 0.05;
+    deduction = totalPrice * discount;
+    totalPayment = totalPrice - deduction;
+} else if (totalPrice >= minPurchase && isMember === false) {
+    discount = 0.03;
+    deduction = totalPrice * discount;
+    totalPayment = totalPrice - deduction;
+} else {
+    discount = 0;
+    deduction = totalPrice * discount;
+    totalPayment = totalPrice - deduction;
+}
+
+console.log(`Total Belanja : ${totalPrice} \n
+    Diskon: ${discount}% \n
+    Potongan: ${deduction} \n
+   Total Bayar: ${totalPayment}
+
+    
+    `);
+
+
+
+{
+    const randomStri = 'Belajar';
+    const findChar = 'a';
+   
+
+    for(let i = 0; i< randomStri.length; i++) {
+        if (randomStri[i] === findChar) {
+           console.log(i); 
+            break;
+        
+        }
+   
+    }
+}
