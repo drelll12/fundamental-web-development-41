@@ -1,0 +1,17 @@
+<script>
+    const num1 = Number(prompt('1.Type first number:'));
+    const num2 = Number(prompt('Type second number:'));
+    const operator = prompt('Type operator (+, -, /, *)');
+    let output = 0;
+
+    if(operator === '+'){
+        output = num1 + num2;
+    } else if(operator === '-'){
+        output = num1 - num2;
+    }else if(operator === '/'){
+        output = num1 / num2;
+    }else {
+        output = num1 * num2; 
+    }
+    alert(`${num1} ${operator} ${num2} = ${output}`);
+</script>
