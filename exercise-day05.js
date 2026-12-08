@@ -125,3 +125,61 @@ const arr4 = [3, 4, 5, 6, 7];
 console.log(arrayDifference(arr3, arr4));
 
 // Nomor 1 Slide 3
+
+
+function getPrimitives(arr) {
+  return arr.filter(item => 
+    item === null || (typeof item !== 'object' && typeof item !== 'function')
+  );
+}
+
+// Example usage:
+let arr5 = [1, [], undefined, {}, "string", {}, []];
+console.log(getPrimitives(arr5)); // Output: [1, undefined, "string"]
+
+// Nomor 2 Slide 3
+
+function sumDuplicates(arr) {
+  // Count occurrences of each number
+  const counts = {};
+  for (const num of arr) {
+    counts[num] = (counts[num] || 0) + 1;
+  }
+
+  // Sum all numbers that appear more than once
+  return arr.reduce((sum, num) => {
+    return counts[num] > 1 ? sum + num : sum;
+  }, 0);
+}
+
+// Example usage:
+let arr6 =[10, 20, 40, 10, 50, 30, 10, 60, 10];
+console.log(sumDuplicates(arr6)); // Output: 40
+
+
+// Nomor 3 Slide 3
+
+function playRPS(playerChoice) {
+  const choices = ['rock', 'paper', 'scissor'];
+  const player = playerChoice.toLowerCase();
+  const computer = choices[Math.floor(Math.random() * choices.length)];
+
+  // Handle a tie
+  if (player === computer) {
+    return 'Draw';
+  }
+
+  // Winning conditions for the player
+  if (
+    (player === 'rock' && computer === 'scissor') ||
+    (player === 'paper' && computer === 'rock') ||
+    (player === 'scissor' && computer === 'paper')
+  ) {
+    return 'Win';
+  }
+
+  return 'Lose';
+}
+
+// Example usage:
+console.log(playRPS('rock')); // Output: 'Win', 'Lose', or 'Draw'
