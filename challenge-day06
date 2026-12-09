@@ -1,0 +1,56 @@
+class foodBeverage {
+  name = "";
+  price = 0;
+  discount = 0;
+  expiryDate = "";
+  weight = 0;
+
+  constructor(name, price, discount = 0, expiryDate = "", weight = 0) {
+    this.name = name;
+    this.price = price;
+    this.discount = discount;
+    this.expiryDate = expiryDate;
+    this.weight = weight;
+  }
+}
+
+const susu = new foodBeverage("susu uht", 12000, 10, "25-12-2026", 1000);
+console.log(susu);
+
+class Fashion {
+  name = "";
+  price = 0;
+  discount = 0;
+  size = "";
+  color = "";
+
+  constructor(name, price, discount = 0, size = "", color = "") {
+    this.name = name;
+    this.price = price;
+    this.discount = discount;
+    this.size = size;
+    this.color = color;
+  }
+}
+
+const kaos = new Fashion("Kaos Polos Cotton", 85000, 15, "L", "Hitam");
+console.log(kaos);
+
+class Electronic {
+  name = "";
+  price = 0;
+  discount = 0;
+  warranty = 0; // dalam hitungan bulan atau tahun
+  brand = "";
+
+  constructor(name, price, discount = 0, warranty = 0, brand = "") {
+    this.name = name;
+    this.price = price;
+    this.discount = discount;
+    this.warranty = warranty;
+    this.brand = brand;
+  }
+}
+
+const laptop = new Electronic("Laptop Gaming", 15000000, 5, 24, "Asus");
+console.log(laptop);

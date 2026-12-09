@@ -1,0 +1,51 @@
+<script>
+  const products = [
+    {
+      name: "Apel",
+      price: 15000,
+      stock: 98,
+    },
+    {
+      name: "Anggur",
+      price: 12000,
+      stock: 67,
+    },
+    {
+      name: "Jeruk",
+      price: 14000,
+      stock: 88,
+    },
+  ];
+
+  while (true) {
+    let menu = "";
+    for (let i = 0; i < products.length; i++) {
+      const product = products[i];
+      menu += `${i + 1}. ${product.name}: Rp.${product.price.toLocaleString("id-ID")} (Stock Tidak Tersedia ${product.stock})\n`;
+    }
+
+    const pilih = Number(prompt(`${menu}\nPilih Produk Untuk Membeli:`)) - 1;
+    const item = products[pilih];
+
+    if (!item) {
+      alert("Produk Tidak Di Temukan");
+    } else {
+      const quantity = Number(prompt("Pilihlah Jumlah Produk"));
+      if (quantity <= 0 || isNaN(quantity)) {
+        alert("Produk Tidak Tersedia");
+      } else if (quantity > item.stock) {
+        alert("Stock Tidak Mencukupi");
+      } else {
+        item.stock -= quantity;
+        const total = item.price * quantity;
+        alert(
+          `Total: Rp.${total.toLocaleString("id-ID")}\nSisa Stock: ${item.stock}`,
+        );
+      }
+      const lagi = confirm("Apakah Kamu Ingin Membeli Produk lainnya?");
+      if (!lagi) {
+        alert("TerimaKasih Telah Berbelanja");
+      }
+    }
+  }
+</script>
